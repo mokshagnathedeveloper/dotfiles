@@ -2,10 +2,10 @@
 ---- MY PROGRAMS ----
 ---------------------
 local mainMod     = "SUPER"
-local terminal    = "kitty"
-local fileManager = "kitty -e yazi"
-local menu        = "rofi -show drun"
-local browser     = "zen-browser"
+local terminal    = "uwsm-app -- kitty"
+local fileManager = "uwsm-app -- kitty -e yazi"
+local menu        = 'rofi -show drun -run-command "uwsm-app -- {cmd}"'
+local browser     = "uwsm-app -- zen-browser"
 
 ------------------
 ---- MONITORS ----
@@ -21,32 +21,13 @@ hl.monitor({
 ---- AUTOSTART ----
 -------------------
 hl.on("hyprland.start", function()
-    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
-    hl.exec_cmd("/usr/lib/xdg-desktop-portal-hyprland")
-    hl.exec_cmd("systemctl --user start hyprpolkitagent")
-
-    -- Services & Tools
-    hl.exec_cmd("sleep 5 && conky & hyprpaper & waybar")
-    hl.exec_cmd("batsignal -w 20 -c 10 -d 5 -f 80")
-    hl.exec_cmd("wl-paste --type text --watch cliphist store")
-    hl.exec_cmd("wl-paste --type image --watch cliphist store")
+    -- hl.exec_cmd("sleep 5 && uwsm-app -- conky")
+    hl.exec_cmd("uwsm-app -- batsignal -w 20 -c 10 -d 5 -f 80")
+    hl.exec_cmd("uwsm-app -- wl-paste --type text --watch cliphist store")
+    hl.exec_cmd("uwsm-app -- wl-paste --type image --watch cliphist store")
     hl.exec_cmd("hyprctl setcursor Empty-Butterfly-Magenta 48")
-
-    -- Logic & Audio
-    hl.exec_cmd("pw-play --volume=0.5 /home/Mokshagna/Downloads/kuru-kuru-herta-made-with-Voicemod.mp3")
+    hl.exec_cmd("uwsm-app -- pw-play --volume=0.5 /home/Mokshagna/Downloads/kuru-kuru-herta-made-with-Voicemod.mp3")
 end)
-
--------------------------------
----- ENVIRONMENT VARIABLES ----
--------------------------------
-hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
-hl.env("XDG_SESSION_TYPE", "wayland")
-hl.env("QS_ICON_THEME", "Papirus-Dark")
-hl.env("XCURSOR_THEME", "Empty-Butterfly-Magenta")
-hl.env("XCURSOR_SIZE", "48")
-hl.env("HYPRCURSOR_SIZE", "48")
-hl.env("WLR_DRM_DEVICES", "/dev/dri/card1")
-hl.env("AQ_DRM_DEVICES", "/dev/dri/card1")
 
 -----------------------
 ---- LOOK AND FEEL ----
@@ -179,7 +160,7 @@ hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("wleave"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("rofi -show run"))
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd('rofi -show run -run-command "uwsm-app -- {cmd}"'))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 
 -- Full Fullscreen (0)
@@ -191,7 +172,7 @@ hl.bind(mainMod .. " + Prior", hl.dsp.window.fullscreen({ mode = 1 }))
 -- System Tools
 hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("/home/Mokshagna/.config/hypr/scripts/toggle_wallpaper.sh"))
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("cliphist list | rofi -dmenu | cliphist decode | wl-copy"))
-hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("kitty --class floating_wifi -e nmtui"))
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("uwsm-app -- kitty --class floating_wifi -e nmtui"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m region"))
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("swaync-client --toggle-panel"))
 
@@ -211,6 +192,18 @@ for i = 1, 10 do
     hl.bind(mainMod .. " + " .. key,         hl.dsp.focus({ workspace = i }))
     hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
+
+-- Move windows with SUPER + SHIFT + arrows
+hl.bind(mainMod .. " + SHIFT + left",  hl.dsp.window.move({ direction = "left" }))
+hl.bind(mainMod .. " + SHIFT + right", hl.dsp.window.move({ direction = "right" }))
+hl.bind(mainMod .. " + SHIFT + up",    hl.dsp.window.move({ direction = "up" }))
+hl.bind(mainMod .. " + SHIFT + down",  hl.dsp.window.move({ direction = "down" }))
+
+-- Resize windows with SUPER + CTRL + arrows
+hl.bind(mainMod .. " + CTRL + left",  hl.dsp.window.resize({ x = -40, y = 0,   relative = true }), { repeating = true })
+hl.bind(mainMod .. " + CTRL + right", hl.dsp.window.resize({ x = 40,  y = 0,   relative = true }), { repeating = true })
+hl.bind(mainMod .. " + CTRL + up",    hl.dsp.window.resize({ x = 0,   y = -40, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + CTRL + down",  hl.dsp.window.resize({ x = 0,   y = 40,  relative = true }), { repeating = true })
 
 -- Mouse Bindings
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
@@ -236,22 +229,10 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 hl.bind("XF86AudioStop",  hl.dsp.exec_cmd("playerctl stop"),       { locked = true })
 
 -- Extra Fn / Special Keys
-hl.bind("XF86Calculator", hl.dsp.exec_cmd("kitty -e qalculator"))
+hl.bind("XF86Calculator", hl.dsp.exec_cmd("uwsm-app -- kitty -e qalculator"))
 hl.bind("XF86Search",     hl.dsp.exec_cmd(menu))
 hl.bind("XF86HomePage",   hl.dsp.exec_cmd(browser))
-hl.bind("XF86Mail",       hl.dsp.exec_cmd("thunderbird"))
-hl.bind("XF86Display",    hl.dsp.workspace.toggle_special("magic"))
-hl.bind("XF86Tools",      hl.dsp.exec_cmd(terminal .. " -e btop"))
-hl.bind("code:210",       hl.dsp.exec_cmd(terminal .. " -e btop"))
-hl.bind("code:107",       hl.dsp.exec_cmd("hyprshot -m output"))
-hl.bind(mainMod .. " + code:107", hl.dsp.exec_cmd("hyprshot -m window"))hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
-hl.bind("XF86AudioStop",  hl.dsp.exec_cmd("playerctl stop"),       { locked = true })
-
--- Extra Fn / Special Keys
-hl.bind("XF86Calculator", hl.dsp.exec_cmd("kitty -e qalculator"))
-hl.bind("XF86Search",     hl.dsp.exec_cmd(menu))
-hl.bind("XF86HomePage",   hl.dsp.exec_cmd(browser))
-hl.bind("XF86Mail",       hl.dsp.exec_cmd("thunderbird"))
+hl.bind("XF86Mail",       hl.dsp.exec_cmd("uwsm-app -- thunderbird"))
 hl.bind("XF86Display",    hl.dsp.workspace.toggle_special("magic"))
 hl.bind("XF86Tools",      hl.dsp.exec_cmd(terminal .. " -e btop"))
 hl.bind("code:210",       hl.dsp.exec_cmd(terminal .. " -e btop"))
