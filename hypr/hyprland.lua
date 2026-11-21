@@ -77,6 +77,11 @@ hl.config({
             render_power   = 3,
             color          = { colors = { "rgba(FFB7C5ff)", "rgba(FF69B4ff)" }, angle = 225 },
             color_inactive = { colors = { "rgba(00FFFFff)", "rgba(ffffffff)" }, angle = 45 },
+	},
+
+	wobble = {
+            enabled        = true,
+	
         },
     },
 
