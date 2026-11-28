@@ -148,6 +148,19 @@ hl.window_rule({
 })
 
 hl.window_rule({
+    name = "conky-widget",
+    match = { class = "^conky$" },
+    float = true,
+    pin = true,
+    no_focus = true,
+    no_anim = true,
+    no_blur = true,
+    no_dim = true,
+    no_shadow = true,
+    border_size = 0,
+})
+
+hl.window_rule({
     name  = "suppress-maximize-events",
     match = { class = ".*" },
     suppress_event = "maximize",

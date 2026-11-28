@@ -23,7 +23,7 @@ window, .background {
 }
 
 .notification:hover {
-    border-color: @aero;
+    border-color: @cyan;
 }
 
 .control-center {
@@ -35,7 +35,7 @@ window, .background {
 }
 
 .widget-title {
-    color: @aero;
+    color: @cyan;
     font-size: 25px; /* Increased from 25px */
     margin: 15px 10px;
 }
@@ -54,8 +54,8 @@ window, .background {
 
 .control-center-list-contents button:hover {
     background: rgba(185, 218, 248, 0.2);
-    border-color: @aero;
-    color: @aero;
+    border-color: @cyan;
+    color: @cyan;
 }
 
  {
