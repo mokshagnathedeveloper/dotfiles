@@ -35,6 +35,8 @@ gradient_color_8 = '#FFA3C3'
 gradient_color_9 = '#FFABC5'
 gradient_color_10 = '#FFB7C5'
 
+blend_direction = 'up'
+
 [smoothing]
 # Noise reduction (0-100) - higher = smoother but less responsive
 # 77 is default, 85 provides good balance for smooth visualization
