@@ -125,4 +125,5 @@ zoom.conf
 zoom/
 zoomus.conf
 /kdeconnect
-nvim/
+/discord
+/nvim/lazy-lock.json

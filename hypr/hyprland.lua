@@ -21,7 +21,7 @@ hl.monitor({
 ---- AUTOSTART ----
 -------------------
 hl.on("hyprland.start", function()
-    -- hl.exec_cmd("sleep 5 && uwsm-app -- conky")
+    hl.exec_cmd("sleep 5 && uwsm-app -- conky")
     hl.exec_cmd("uwsm-app -- batsignal -w 20 -c 10 -d 5 -f 80")
     hl.exec_cmd("uwsm-app -- wl-paste --type text --watch cliphist store")
     hl.exec_cmd("uwsm-app -- wl-paste --type image --watch cliphist store")
@@ -145,19 +145,6 @@ hl.window_rule({
     float = true,
     center = true,
     size  = "600 400",
-})
-
-hl.window_rule({
-    name = "conky-widget",
-    match = { class = "^conky$" },
-    float = true,
-    pin = true,
-    no_focus = true,
-    no_anim = true,
-    no_blur = true,
-    no_dim = true,
-    no_shadow = true,
-    border_size = 0,
 })
 
 hl.window_rule({
