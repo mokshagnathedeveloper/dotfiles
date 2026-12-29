@@ -128,3 +128,6 @@ zoomus.conf
 /discord
 /nvim/lazy-lock.json
 /sptlrx
+/matugen
+/conky/conky.conf.bak
+/rofi/config.rasi.bak

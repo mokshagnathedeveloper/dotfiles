@@ -244,3 +244,5 @@ hl.bind("XF86Tools",      hl.dsp.exec_cmd(terminal .. " -e btop"))
 hl.bind("code:210",       hl.dsp.exec_cmd(terminal .. " -e btop"))
 hl.bind("code:107",       hl.dsp.exec_cmd("hyprshot -m output"))
 hl.bind(mainMod .. " + code:107", hl.dsp.exec_cmd("hyprshot -m window"))
+
+require("colors")

@@ -1,3 +1,5 @@
+@import "colors.css";
+
 /* Global Reset */
 * {
     font-family: "JetBrainsMono NF", "Symbols Nerd Font", sans-serif;
@@ -13,9 +15,9 @@ window#waybar {
 /* Unified Pill Style */
 #window, #pulseaudio, #backlight, #network, #bluetooth,
 #cpu, #memory, #battery, #clock, #tray, #custom-powerprofile, #mpris{
-    background-color: rgba(0, 0, 0, 0.6);
-    color: #00FFFF;
-    border: 2px solid #FFB7C5;
+    background-color: alpha(@bg, 0.6);
+    color: @accent;
+    border: 2px solid @accent2;
     border-radius: 12px;
     margin: 0 4px;
     padding: 0 12px; /* Vertical 0, Horizontal 12 */
@@ -27,16 +29,16 @@ window#waybar {
 #network:hover, #bluetooth:hover, #cpu:hover, #memory:hover, 
 #battery:hover, #clock:hover, #tray:hover, 
 #custom-notification:hover {
-    border-color: #00FFFF;
-    color: #FFB7C5;
+    border-color: @accent;
+    color: @accent2;
 }
 
 /* Workspaces Specific */
 
 #workspaces {
-    background-color: rgba(0, 0, 0, 0.6);
-    color: #00FFFF;
-    border: 2px solid #FFB7C5;
+    background-color: alpha(@bg, 0.6);
+    color: @accent;
+    border: 2px solid @accent2;
     border-radius: 12px;
     margin: 0 4px;
     padding: 0 2px; /* Vertical 0, Horizontal 12 */
@@ -45,13 +47,13 @@ window#waybar {
 }
 
 #workspaces button {
-    color: #FFB7C5;
+    color: @accent2;
     padding: 0 0px;
     min-height: 0;
 }
 
 #workspaces button.active {
-    color: #00FFFF;
+    color: @accent;
 }
 
 #tray { margin-left: 10px; }

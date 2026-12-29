@@ -1,0 +1,5 @@
+* {
+    accent: #FFB7C5;
+    accent2: #00FFFF;
+    glass: #00000099;
+}

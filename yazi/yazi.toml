@@ -11,15 +11,15 @@ nano = [
 ]
 # Image Viewer
 image = [
-    { run = 'imv "$s"', block = false, desc = "Open Image" },
+    { run = 'imv "$s"', block = true, desc = "Open Image" }
 ]
 # Media Player
 video = [
-    { run = 'mpv "$s"', block = false, desc = "Play Media" },
+    { run = 'mpv "$s"', block = false, desc = "Play Media" }
 ]
 # Office Suite
 office = [
-    { run = 'libreoffice "$s"', block = false, desc = "LibreOffice" },
+    { run = 'libreoffice "$s"', block = false, desc = "LibreOffice" }
 ]
 [open]
 rules = [
