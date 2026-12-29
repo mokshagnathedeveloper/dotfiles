@@ -167,6 +167,7 @@ hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd('rofi -show run -run-command "uwsm-app -- {cmd}"'))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("vesktop"))
 
 -- Full Fullscreen (0)
 hl.bind(mainMod .. " + F11", hl.dsp.window.fullscreen({ mode = 0 }))
