@@ -1,1 +1,1 @@
-return { accent = "FFB7C5", accent2 = "00FFFF" }
+return { accent = "F2A7B5", accent2 = "6E2F52" }

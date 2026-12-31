@@ -42,12 +42,13 @@ function wp-show
         set -x SteamAppId 0
         set -x SteamGameId 0
         set -x SDL_AUDIODRIVER dummy
+	set -x LIBVA_DRIVER_NAME nvidia
 
         nohup linux-wallpaperengine "$WP_ROOT/$ID" \
             --layer background \
             --wayland \
             --silent \
-            --fps 30 \
+            --fps 60 \
             --screen-root eDP-1 \
             --scaling fill \
             --shared-texture \
@@ -86,6 +87,10 @@ function wl-copy-file
     else
         echo "File not found!"
     end
+end
+
+function clock
+    tty-clock -c -s -C 5 -b -f "%d %b %Y" $argv
 end
 
 function ex

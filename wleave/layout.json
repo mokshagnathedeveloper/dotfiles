@@ -22,7 +22,7 @@
             "label": "logout",
             "action": [
                 {
-                     "executable": "hyprshutdown"
+                     "executable": "uwsm stop"
                 }
             ],
             "text": "Logout",

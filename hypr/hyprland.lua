@@ -41,7 +41,7 @@ hl.config({
 
 	        col = {
             active_border   = { colors = { "rgba(FFB7C5ff)", "rgba(FF69B4ff)" }, angle = 225 },
-            inactive_border = { colors = { "rgba(00FFFFff)", "rgba(ffffffff)" }, angle = 45 },
+            inactive_border = { colors = { "rgba(000000ff)", "rgba(ffffffff)" }, angle = 45 },
         },
 
         layout = "dwindle",
@@ -75,8 +75,8 @@ hl.config({
             enabled        = true,
             range          = 18,
             render_power   = 3,
-            color          = { colors = { "rgba(FFB7C5ff)", "rgba(FF69B4ff)" }, angle = 225 },
-            color_inactive = { colors = { "rgba(00FFFFff)", "rgba(ffffffff)" }, angle = 45 },
+            color          = { colors = { "rgba(D997AFff)", "rgba(DAB5CDff)" }, angle = 225 },
+            color_inactive = { colors = { "rgba(000000ff)", "rgba(ffffffff)" }, angle = 45 },
 	},
 
 	wobble = {
