@@ -4,7 +4,7 @@
         "source": "~/.config/fastfetch/Rose.txt",
         "type": "file",
         "color": {
-            "1": "#FFB7C5"
+            "1": "magenta"
         },
         "padding": {
             "top": 1,
@@ -12,7 +12,7 @@
         }
     },
     "display": {
-        "color": "#00FFFF",
+        "color": "cyan",
         "separator": " 󰄾 "
     },
     "modules": [

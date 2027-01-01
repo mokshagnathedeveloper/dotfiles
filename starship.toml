@@ -1,7 +1,7 @@
 # Kitty Tab Bar Replica with Visible Slanted Dividers
 format = """
 [](#1A1A1A)\
-[ $custom ](bg:#1A1A1A fg:#FFB7C5 bold)\
+[ $custom ](bg:#1A1A1A fg:purple bold)\
 [](fg:#1A1A1A bg:#1A1A1A)\
 $directory\
 [](fg:#1A1A1A bg:#1A1A1A)\
@@ -14,18 +14,18 @@ $character\
 [custom.arch_logo]
 command = "echo 󰣇"
 when = "true"
-style = "bg:#1A1A1A fg:#FFB7C5"
+style = "bg:#1A1A1A fg:purple"
 format = "[$output]($style)"
 
 [directory]
-style = "bg:#1A1A1A fg:#FFB7C5"
+style = "bg:#1A1A1A fg:purple"
 format = "[ $path ]($style)"
 
 [git_branch]
 symbol = ""
-style = "bg:#1A1A1A fg:#FFB7C5"
+style = "bg:#1A1A1A fg:purple"
 format = "[ $symbol $branch ]($style)"
 
 [character]
-success_symbol = "[ ➜ ](#00FFFF)"
+success_symbol = "[ ➜ ](cyan)"
 error_symbol = "[ ➜ ](bold red)"
